@@ -1,0 +1,18 @@
+module
+
+public import RamseyK4Certs.Eval.P4Common
+import RamseyK4Certs.Eval.P4Shard08
+
+@[expose] public section
+
+namespace RamseyK4Certs.Eval.P4Shard01
+open RamseyK4Certs.Eval.P4Common
+
+def edges_01_a : List Nat := [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]
+public theorem thm_p4_01_a : evalP4List40 edges_01_a (0, 0) = (2296416076136979371806012428316780312256768008314, 3802747969978510762812982227077751126541397508006) := by decide +kernel
+def edges_01_b : List Nat := [104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129]
+public theorem thm_p4_01_b : evalP4List40 edges_01_b (0, 0) = (2295906746307907100891597283974965830194674900862, 3804195489013327679678030797671176044446496778924) := by decide +kernel
+def edges_01_c : List Nat := [130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]
+public theorem thm_p4_01_c : evalP4List40 edges_01_c (0, 0) = (2296886836863650609886992857729856861488167190292, 3801813042867977091181783053642495256854462405028) := by decide +kernel
+
+end RamseyK4Certs.Eval.P4Shard01

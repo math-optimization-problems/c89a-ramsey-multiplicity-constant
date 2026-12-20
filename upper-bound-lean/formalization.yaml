@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Upper Bound C_89a <= 0.0301388301229196 for the Ramsey Multiplicity of K_4
+  description: >-
+    We formalize the bound C_89a <= 0.0301388301229196 using the unequal-weight
+    7,680-block (192 x 40) step graphon of [Du2026-89a] (D = 2^24, W = 503,316,504),
+    improving [Iqb2026] and [Sta2026]. The proof derives the finite-coloring
+    inequality and evaluates the witness by grouping the 64 edge subsets of K_4
+    into 11 isomorphism classes with Kronecker-packed integer arithmetic.
+  authors:
+    - G. Du
+  responsible_maintainers:
+    - G. Du
+  license: CC-BY-NC-SA-4.0
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - 05C35
+    - 05D10
+sources:
+  - title: Unequal-weight 7,680-block step-graphon upper bound (0.0301388301229196) for the Ramsey multiplicity of K_4
+    authors:
+      - G. Du
+    type: other
+    id: https://github.com/math-optimization-problems/c89a-ramsey-multiplicity-constant/tree/7a90379e6ccdb4b74fc9b5367e3d151960dbc837
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Original unequal-weight 7,680-block step-graphon certificate and rounded
+      bound 0.0301388301229196 by the same author (December 2026, CC-BY-NC-SA-4.0).
+      The numerical bound is unchanged; this repository formalizes its derivation
+      from finite 2-colorings and its exact evaluation in Lean 4.36.0.
+  - title: Optimization Constants in Mathematics — Constant 89a (Ramsey multiplicity constant of K_4)
+    contributors:
+      - name: Damek Davis
+        role: maintainer
+      - name: Paata Ivanisvili
+        role: maintainer
+      - name: Terence Tao
+        role: maintainer
+    type: other
+    id: https://teorth.github.io/optimizationproblems/constants/89a.html
+    relationship: background
+    author_endorsement: not-contacted
+    note: Problem definition and previously reported bounds for C_89a.
+  - title: "Certified 3840-block step graphon for the Ramsey multiplicity of K_4: C_89 <= 0.0301388356"
+    authors:
+      - Rahim Iqbal
+    type: other
+    id: https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/erdos_c89a
+    relationship: background
+    author_endorsement: not-contacted
+    note: Previous 3,840-block upper bound (December 2026, commit 00d4e4acac99c86358b61959a5b7b0019b10a453).
+  - title: Certified 7680-block continuous balanced sign-split step graphon for the Ramsey multiplicity of K_4
+    authors:
+      - Ivan Staroselets
+    type: other
+    id: https://github.com/sunil123456897/lean-dag-rsi/tree/477024cffe4b2e28c6b310e879e38617d969f3ef/c89_certificate_package
+    relationship: background
+    author_endorsement: not-contacted
+    note: Previous 7,680-block equal-weight upper bound.
+status:
+  scope: >-
+    Proves RamseyK4Certs.c89a_le_exact, RamseyK4Certs.c89a_le_decimal_ub,
+    RamseyK4Certs.c89a_strictly_improves_iqb2026, and RamseyK4Certs.c89a_strictly_improves_sta2026
+    in RamseyK4Certs/Constant_89a.lean (re-exported by Solution.lean) with zero
+    sorry; Challenge.lean retains four intentional sorry placeholders for
+    Comparator checking.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: RamseyK4Certs.c89a_le_exact
+      file: RamseyK4Certs/Constant_89a.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: RamseyK4Certs.c89a_le_decimal_ub
+      file: RamseyK4Certs/Constant_89a.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: RamseyK4Certs.c89a_strictly_improves_iqb2026
+      file: RamseyK4Certs/Constant_89a.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: RamseyK4Certs.c89a_strictly_improves_sta2026
+      file: RamseyK4Certs/Constant_89a.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      prompting_notes: >-
+        AI assistance was used for witness construction, Lean 4 formalization,
+        and tactic scripting for the 192x40 weighted step-graphon certificate
+        and integer kernel proofs.
+fidelity:
+  divergences: >-
+    ramseyMultiplicityK4 is defined as a limsup. An upper bound on the limsup
+    also bounds the ordinary limit. That the limit exists (monotonicity via
+    subset averaging) is standard and is not formalized in this development.
+review:
+  status: unreviewed
+alignment:
+  namespace: RamseyK4Certs
+  statements:
+    - source: Exact rational upper bound for C_89a
+      lean: RamseyK4Certs.c89a_le_exact
+      module: RamseyK4Certs.Constant_89a
+      challenge_module: Challenge
+      status: proved
+    - source: Decimal upper bound C_89a <= 301388301229196 / 10^16
+      lean: RamseyK4Certs.c89a_le_decimal_ub
+      module: RamseyK4Certs.Constant_89a
+      challenge_module: Challenge
+      status: proved
+    - source: Strict improvement over [Iqb2026]
+      lean: RamseyK4Certs.c89a_strictly_improves_iqb2026
+      module: RamseyK4Certs.Constant_89a
+      challenge_module: Challenge
+      status: proved
+    - source: Strict improvement over [Sta2026]
+      lean: RamseyK4Certs.c89a_strictly_improves_sta2026
+      module: RamseyK4Certs.Constant_89a
+      challenge_module: Challenge
+      status: proved

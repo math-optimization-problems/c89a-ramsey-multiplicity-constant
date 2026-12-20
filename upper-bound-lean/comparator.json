@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RamseyK4Certs.c89a_le_exact",
+    "RamseyK4Certs.c89a_le_decimal_ub",
+    "RamseyK4Certs.c89a_strictly_improves_iqb2026",
+    "RamseyK4Certs.c89a_strictly_improves_sta2026"
+  ],
+  "definition_names": [],
+  "enable_nanoda": true,
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
